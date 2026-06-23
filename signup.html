@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Sign Up</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#0f172a,#1e293b,#0f172a,#334155);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(5px);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+    width:250px;
+    height:250px;
+    top:-50px;
+    left:-50px;
+}
+
+.circle:nth-child(2){
+    width:180px;
+    height:180px;
+    bottom:-40px;
+    right:-40px;
+    animation-delay:2s;
+}
+
+.circle:nth-child(3){
+    width:120px;
+    height:120px;
+    top:60%;
+    left:10%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-25px);}
+}
+
+/* Signup Card */
+.card{
+    width:420px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    color:white;
+    animation:slideUp 1s ease;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.card p{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:16px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    transition:.3s;
+}
+
+.input-group input::placeholder{
+    color:#d1d5db;
+}
+
+.input-group input:focus{
+    background:rgba(255,255,255,0.22);
+    transform:scale(1.02);
+}
+
+/* Button */
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed,
+        #2563eb
+    );
+    background-size:200% auto;
+    transition:.4s;
+}
+
+.btn:hover{
+    background-position:right center;
+    transform:translateY(-2px);
+}
+
+/* Link */
+.login-link{
+    text-align:center;
+    margin-top:20px;
+    color:#cbd5e1;
+}
+
+.login-link a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="card">
+    <h2>Create Account 🚀</h2>
+    <p>Join our community today</p>
+
+    <form>
+        <div class="input-group">
+            <input type="text" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-group">
+            <input type="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" placeholder="Password" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" placeholder="Confirm Password" required>
+        </div>
+
+        <button class="btn">Create Account</button>
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="#">Sign In</a>
+    </div>
+</div>
+
+</body>
+</html>
